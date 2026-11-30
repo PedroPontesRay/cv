@@ -36,6 +36,9 @@
     --project-selected-description-card-color: #021b33;
     --project-unselected-description-card-color: #f7f7f7;
 
+    --project-unselected-card-background-mobile: url('../Images/Background/Cards/Card_Un_Dark_Mobile.svg');
+    --project-selected-card-background-mobile: url('../Images/Background/Cards/Card_Se_Dark_mobile.svg');
+
     --shader-selected-title-card-color: #021b33;
     --shader-unselected-title-card-color: #A9CFE5;
     --shader-selected-description-card-color: #021b33;
@@ -75,6 +78,9 @@
     --project-unselected-title-card-color: #12577B;
     --project-selected-description-card-color: #021b33;
     --project-unselected-description-card-color: #021b33;
+
+    --project-unselected-card-background-mobile: url('../Images/Background/Cards/Card_Un_Light_Mobile.svg');
+    --project-selected-card-background-mobile: url('../Images/Background/Cards/Card_Se_Light_mobile.svg');
 
     --shader-selected-title-card-color: #021b33;
     --shader-unselected-title-card-color: #12577B;
@@ -1124,13 +1130,73 @@ span,
         flex-direction: column;
     }
 
+    .project-card,
     .project-card.reverse {
         flex-direction: column;
+        align-items: stretch;
+        aspect-ratio: auto;
+        height: auto;
+        gap: 24px;
+        margin-left: 0;
+        /* padding maior que o desejado para compensar a margem de sombra do SVG */
+        padding: 36px 38px 44px;
+        background-image: var(--project-unselected-card-background-mobile);
+        /* os SVGs têm preserveAspectRatio="none", então esticam para o tamanho do card */
+        background-size: 100% 100%;
+        background-position: center;
     }
 
-    .project-image,
+    .project-card::before {
+        background-image: var(--project-selected-card-background-mobile);
+        background-size: 100% 100%;
+    }
+
+    /* com display: contents no .project-content, título/botão não são mais
+       filhos diretos do card — precisam ficar acima do ::before no hover */
+    .project-content h3,
+    .project-content .link-button {
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Título → imagem → botão */
     .project-content {
+        display: contents;
+    }
+
+    .project-content h3 {
+        order: 1;
+        margin: 0;
+        font-size: 28px;
+    }
+
+    .project-content p {
+        margin: 8px 0 0;
+    }
+
+    .project-image {
+        order: 2;
         width: 100%;
+        height: auto;
+        flex: none;
+    }
+
+    .project-image img {
+        max-width: 100%;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        top: 0;
+        transform: none;
+    }
+
+    .project-content .link-button {
+        order: 3;
+        align-self: center;
+        align-items: center;
+        justify-content: space-between;
+        width: auto;
+        min-width: 60%;
     }
 
     /* Shaders */
