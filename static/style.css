@@ -1515,4 +1515,218 @@ span,
 
 }
 
-/* Ajustes para orientação paisagem em smartphones
+/* Ajustes para orientação paisagem em smartphones */
+
+/* ==================== MOBILE (layout do Figma) ====================
+   Fica no fim do arquivo para sobrescrever os blocos de 767px e 480px acima. */
+@media (max-width: 767px) {
+
+    /* ---------- Header: uma linha só ---------- */
+    header {
+        padding: 0;
+    }
+
+    header .container-header {
+        height: 52px;
+        box-sizing: border-box;
+        padding: 0 16px;
+        gap: 12px;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 14px;
+        flex: 1;
+        white-space: nowrap;
+    }
+
+    header nav {
+        flex: none;
+        width: auto;
+        margin: 0;
+    }
+
+    header nav .nav-right {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 14px;
+        margin: 0;
+    }
+
+    .nav-right li {
+        margin: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    /* idioma antes do tema, como no Figma */
+    .nav-right li:has(#languageToggle) {
+        order: -1;
+    }
+
+    .button-language {
+        padding: 0;
+        display: flex;
+    }
+
+    #language-icon {
+        width: 20px;
+        height: auto;
+    }
+
+    #theme-toggle {
+        font-size: 18px;
+        padding: 0;
+    }
+
+    header nav ul li a.footer-button {
+        font-size: 12px;
+        padding: 3px 14px;
+        border-width: 1.5px;
+        box-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
+    }
+
+    .menu-toggle {
+        margin: 0;
+        padding: 4px;
+        font-size: 22px;
+    }
+
+    /* ---------- Intro ---------- */
+    .intro {
+        padding: 72px 0 0;
+    }
+
+    .intro .container {
+        padding: 16px 0 0;
+    }
+
+    .intro-image img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .intro h2,
+    .intro-title {
+        font-size: 22px;
+        margin: 16px 0 12px;
+        line-height: 1.2;
+    }
+
+    .before-highlight-name,
+    .highlight-name {
+        font-size: inherit;
+        margin: 0;
+    }
+
+    .intro-cards {
+        gap: 12px;
+        margin-top: 0;
+    }
+
+    .intro-cards .card {
+        font-size: 14px;
+        padding: 4px 16px;
+        text-transform: none;
+        border-radius: 3px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .custom-divider {
+        width: 90%;
+        margin: 20px auto 16px;
+    }
+
+    /* ---------- Sobre mim / contatos ---------- */
+    .skills {
+        margin-top: 0;
+    }
+
+    .skills .container {
+        width: 90%;
+        padding: 0;
+        text-align: left;
+    }
+
+    .skills-grid {
+        gap: 20px;
+    }
+
+    .skills h3,
+    .column h3 {
+        font-size: 18px;
+        margin: 0 0 8px;
+    }
+
+    .about-me p {
+        font-size: 13px;
+        font-weight: normal;
+        line-height: 1.35;
+        margin: 0 0 16px;
+    }
+
+    .contact .container {
+        width: 100%;
+        padding: 0;
+    }
+
+    .contact-grid {
+        grid-template-columns: repeat(2, max-content);
+        column-gap: 40px;
+        row-gap: 6px;
+    }
+
+    .contact-grid a,
+    .contact-link {
+        padding: 2px 0;
+        gap: 12px;
+    }
+
+    .contact-link i {
+        font-size: 18px;
+        width: 22px;
+        text-align: center;
+    }
+
+    .contact-link span {
+        font-size: 12px;
+        text-decoration: underline;
+    }
+
+    /* ---------- Hard skills ---------- */
+    .hard-skills,
+    .soft-skills {
+        margin-bottom: 0;
+    }
+
+    .software-icons,
+    .hard-skills .software-icons {
+        grid-template-columns: repeat(6, 50px);
+        justify-content: start;
+        justify-items: start;
+        gap: 0;
+    }
+
+    .software-icons img,
+    .hard-skills .software-icons img {
+        /* o SVG tem margem de sombra; 60px deixa o círculo com ~41px */
+        width: 60px;
+        height: 60px;
+        max-width: none;
+        margin-left: -5px;
+        margin-bottom: -12px;
+    }
+
+    /* ---------- Soft skills ---------- */
+    .soft-skills-cards {
+        justify-content: flex-start;
+        gap: 12px;
+    }
+
+    .skill-card {
+        font-size: 13px;
+        padding: 8px 14px;
+        border-radius: 3px;
+    }
+}
