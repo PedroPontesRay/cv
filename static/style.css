@@ -558,6 +558,17 @@ span,
     /* Inclui padding na largura */
 }
 
+/* Light mode: o gradiente do círculo no SVG vai até transparente e some no
+   fundo branco. Um círculo escuro atrás (mesma posição do círculo do SVG:
+   64x64 em x=15 y=5 de um viewBox 94x94) reproduz o visual do tema escuro. */
+[data-theme="light"] .software-icons img {
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: radial-gradient(circle closest-side, #021b33 97%, transparent 100%) no-repeat;
+    background-size: 68.09% 68.09%;
+    background-position: 50% 16.67%;
+}
+
 
 
 .soft-skills-cards {
