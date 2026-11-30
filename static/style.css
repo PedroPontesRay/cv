@@ -1368,6 +1368,49 @@ span,
     /* Shaders */
     .shader-grid {
         grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 32px;
+        margin-left: 0;
+    }
+
+    .shader-card {
+        width: 100%;
+        max-width: 420px;
+        aspect-ratio: auto;
+        margin: 0;
+        /* padding compensa a margem de sombra do SVG de fundo */
+        padding: 32px 34px 44px;
+        justify-content: flex-start;
+        gap: 12px;
+        box-sizing: border-box;
+        border-radius: 0;
+        /* mesmos SVGs mobile dos projetos (esticam com preserveAspectRatio="none") */
+        background-image: var(--project-unselected-card-background-mobile);
+        background-size: 100% 100%;
+    }
+
+    .shader-card:hover {
+        background-image: var(--project-selected-card-background-mobile);
+    }
+
+    .shader-image img {
+        width: 100%;
+        aspect-ratio: 5 / 4;
+        margin: 0 0 8px;
+        border-radius: 8px;
+    }
+
+    .shader-card h3,
+    .shader-card p {
+        margin: 0;
+    }
+
+    .shader-card .link-button {
+        align-self: center;
+        justify-content: space-between;
+        width: 60%;
+        height: auto;
+        margin: 16px 0 0;
     }
 
     .shader-title h2 {
