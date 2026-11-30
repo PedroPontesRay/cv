@@ -165,7 +165,7 @@ const translations = {
         projeto_3_titulo: "Sokowinter",
         projeto_3_descricao: "Em apenas 2 meses, executei com sucesso o porte completo deste puzzle game no estilo Sokoban para Nintendo Switch, PS4 e Xbox One. Desenvolvi sistemas de salvamento multiplataforma, adaptei os controles incluindo funcionalidade touch exclusiva para o Switch, e implementei trophies/achievements para as plataformas da Sony e Microsoft. Aprendi e apliquei o novo sistema de input da Unity durante o processo, garantindo uma experiência de jogo consistente e otimizada em todas as plataformas, superando os desafios técnicos específicos de cada console dentro do curto prazo estabelecido.",
         projeto_4_titulo: "Astrea: Six-Sided Oracles",
-        projeto_4_descricao: "Finalizei o port para Xbox One e também desenvolvi os ports para iOS, Android e WebGL, com foco em otimização de performance, adaptação de controles para diferentes telas e implementação de achievements em todas as plataformas. O jogo conta com mais de 10 milhões de downloads no Android e chegou ao top 7 nos charts de card na App Store.",
+        projeto_4_descricao: "Finalizei o port para Xbox One e também desenvolvi os ports para iOS, Android e WebGL, com foco em otimização de performance, adaptação de controles para diferentes telas e implementação de achievements em todas as plataformas. O jogo conta com mais de 10.000 downloads no Android e chegou ao top 7 nos charts de card na App Store.",
         botao_ver_projeto: "Ver Projeto",
         
         // Shaders
@@ -242,7 +242,7 @@ const translations = {
         projeto_3_titulo: "Sokowinter",
         projeto_3_descricao: "In just 2 months, I successfully completed the full console port of this Sokoban-style puzzle game to Nintendo Switch, PS4 and Xbox One. Developed cross-platform save systems, adapted controls including Switch-exclusive touch functionality, and implemented trophy/achievement systems for Sony and Microsoft platforms. Learned and applied Unity's new input system during the process, ensuring consistent and optimized gameplay experience across all platforms while overcoming console-specific technical challenges within the tight deadline.",
         projeto_4_titulo: "Astrea: Six-Sided Oracles",
-        projeto_4_descricao: "Completed the Xbox One port and also developed the iOS, Android, and WebGL ports, focusing on performance optimization, adaptive controls for different screens, and achievements across all platforms. The game reached over 10 million downloads on Android and climbed to top 7 in the card charts on the App Store.",
+        projeto_4_descricao: "Completed the Xbox One port and also developed the iOS, Android, and WebGL ports, focusing on performance optimization, adaptive controls for different screens, and achievements across all platforms. The game reached over 10,000 downloads on Android and climbed to top 7 in the card charts on the App Store.",
         botao_ver_projeto: "View Project",
         
         // Shaders
