@@ -1027,12 +1027,14 @@ span,
     font-weight: 800;
     color: var(--footer-text);
     text-align: left;
+    margin: 0;
 }
 
 .footer-text p {
     font-size: 24px;
     font-family: var(--font-reem-kufi);
-    margin: 0;
+    text-transform: uppercase;
+    margin: 4px 0 0;
     color: var(--footer-text);
     text-align: left;
 }
@@ -1373,14 +1375,50 @@ span,
     }
 
     /* Footer */
+    .footer {
+        padding: 60px 10px 40px;
+    }
+
     .footer-action {
         flex-direction: column;
-        text-align: center;
+        align-items: flex-start;
+        gap: 24px;
+        padding-left: 0;
+        text-align: left;
+    }
+
+    .footer-text h2 {
+        font-size: clamp(22px, 7vw, 44px);
+        line-height: 1.1;
+        margin: 0;
+    }
+
+    .footer-text p {
+        font-size: clamp(18px, 5.5vw, 26px);
+        text-transform: uppercase;
+        margin-top: 4px;
     }
 
     .footer-buttons {
-        justify-content: center;
-        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        justify-content: start;
+        gap: 14px 16px;
+    }
+
+    .footer-button {
+        width: auto;
+        max-width: none;
+        margin: 0;
+    }
+
+    .footer-divider {
+        margin: 32px 0 20px;
+    }
+
+    .footer-copyright p {
+        font-size: clamp(11px, 3.4vw, 16px);
+        text-align: center;
     }
 }
 
@@ -1421,17 +1459,6 @@ span,
         gap: 10px;
     }
 
-    /* Footer */
-    .footer-buttons {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .footer-button {
-        margin: 5px 0;
-        width: 100%;
-        max-width: 200px;
-    }
 }
 
 /* Ajustes para orientação paisagem em smartphones
