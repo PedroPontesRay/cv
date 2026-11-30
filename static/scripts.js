@@ -14,8 +14,8 @@ if (savedTheme) {
 }
 
 const imagesProfile = {
-    dark: "Images/PFP-night.png", 
-    light: "Images/PFP-day.png"
+    dark: "Images/PFP-night.webp", 
+    light: "Images/PFP-day.webp"
 }
 
 function updateProfilePic(theme) {
