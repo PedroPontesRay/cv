@@ -1,0 +1,164 @@
+// Textos do site em cada idioma.
+// Cada chave corresponde ao atributo data-lang de um elemento no index.html.
+// Para adicionar um texto novo: crie a chave em "pt" e em "en" e use data-lang="chave" no HTML.
+
+const translations = {
+    pt: {
+        // Header
+        nome_titulo: "Pedro Pontes",
+        menu_inicio: "Início",
+        menu_sobre: "Sobre Mim",
+        menu_habilidades: "Habilidades",
+        menu_projetos: "Projetos",
+        menu_shaders: "Shaders",
+        menu_contato: "Contato",
+        
+        // Introdução
+        introducao_titulo: "OLÁ, EU SOU",
+        nome_destaque: "PEDRO PONTES",
+        card_game_dev: "Game Dev.",
+        card_tech_artist: "Tech Artist",
+        
+        // Sobre Mim
+        sobre_mim_titulo: "Sobre Mim",
+        sobre_mim_texto: "Sou um Tech Artist especializado em desenvolvimento de jogos, com foco em criação de shaders, efeitos visuais e integração de arte técnica em engines como Unity e Unreal. Combinando arte e programação, busco elevar a experiência visual dos jogos.",
+        
+        // Contato
+        contato_email: "E-mail",
+        contato_artstation: "ArtStation",
+        contato_linkedin: "LinkedIn",
+        contato_behance: "Behance",
+        contato_github: "GitHub",
+        contato_telefone: "(+55) 11 99752-6474",
+        
+        // Habilidades
+        hard_skills_titulo: "Hard Skills",
+        soft_skills_titulo: "Soft Skills",
+        soft_skill_1: "Gestão de Tempo",
+        soft_skill_2: "Adaptabilidade",
+        soft_skill_3: "Comunicação Eficaz",
+        soft_skill_4: "Trabalho em Equipe",
+        soft_skill_5: "Resolução de Problemas",
+        
+        // Projetos
+        projetos_titulo: "PROJETOS",
+        projetos_subtitulo: "Projetos que eu trabalhei durante minha carreira como game dev",
+        projeto_1_titulo: "Kids Coloring Book and Drawing",
+        projeto_1_descricao: "Desenvolvi um jogo educativo em Unity com sistemas de menus, seleção de cores e ferramentas de pintura (pincéis, glitter, texturas). Implementei um plugin de pintura com touch/mouse, salvamento de arte (JSON) e compartilhamento. Otimizei para mobile e desktop, adicionando feedbacks visuais e sonoros. Tecnologias: C#, Unity UI, Shaders, DOTween. Foco em usabilidade infantil e criatividade.",
+        projeto_2_titulo: "Toy Defense",
+        projeto_2_descricao: "Como projeto de faculdade, desenvolvi um sistema completo de animação de menus no Unity, criando transições fluidas e interativas entre telas. No Maya, trabalhei na animação de personagens, explorando técnicas profissionais para alcançar movimentos expressivos e naturais. Este projeto, concluído em menos de seis meses, foi premiado como o melhor do curso, destacando-se pela qualidade técnica e aplicação criativa dos princípios de animação.",
+        projeto_3_titulo: "Sokowinter",
+        projeto_3_descricao: "Em apenas 2 meses, executei com sucesso o porte completo deste puzzle game no estilo Sokoban para Nintendo Switch, PS4 e Xbox One. Desenvolvi sistemas de salvamento multiplataforma, adaptei os controles incluindo funcionalidade touch exclusiva para o Switch, e implementei trophies/achievements para as plataformas da Sony e Microsoft. Aprendi e apliquei o novo sistema de input da Unity durante o processo, garantindo uma experiência de jogo consistente e otimizada em todas as plataformas, superando os desafios técnicos específicos de cada console dentro do curto prazo estabelecido.",
+        projeto_4_titulo: "Astrea: Six-Sided Oracles",
+        projeto_4_descricao: "Finalizei o port para Xbox One e também desenvolvi os ports para iOS, Android e WebGL, com foco em otimização de performance, adaptação de controles para diferentes telas e implementação de achievements em todas as plataformas. O jogo conta com mais de 10.000 downloads no Android e chegou ao top 7 nos charts de card na App Store.",
+        projeto_5_titulo: "Hit It Back",
+        projeto_5_descricao: "Atuei no desenvolvimento do jogo com foco em interface, gameplay e estabilidade. Criei as animações dos menus usando tweens, construindo transições suaves entre telas, entradas e saídas de painéis e feedbacks visuais nos botões, deixando a navegação mais fluida e responsiva. Implementei novas mecânicas de gameplay, integrando-as aos sistemas já existentes do jogo, e trabalhei na investigação e correção de bugs, garantindo uma experiência mais polida e consistente para o lançamento na Steam.",
+        botao_ver_projeto: "Ver Projeto",
+        
+        // Shaders
+        shaders_titulo: "SHADER",
+        shaders_subtitulo: "São shaders que fiz durante meus estudos com shader graph e HLSL.",
+        shader_1_titulo: "Shader Cloth",
+        shader_1_descricao: "Shader que simula o efeito de tecido, com textura e sombreamento.",
+        shader_2_titulo: "Shader Pedra e Grama",
+        shader_2_descricao: "Shader que muda a posição da grama e da posição da pedra com base na posição da pedra.",
+        shader_3_titulo: "Shader flipbook",
+        shader_3_descricao: "Shader que faz animação de sprites usando blueprint",
+        shader_4_titulo: "Shader water",
+        shader_4_descricao: "Shader que faz um efeito de água em fundo de piscina.",
+        shader_5_titulo: "Shader Ice",
+        shader_5_descricao: "Shader que faz um efeito de gelo.",
+        botao_ver_github: "Ver no GitHub",
+        
+        // Rodapé
+        rodape_titulo: "VAMOS TRABALHAR EM",
+        rodape_subtitulo: "um projeto juntos!",
+        botao_linkedin: "LinkedIn",
+        botao_github: "GitHub",
+        botao_artstation: "ArtStation",
+        botao_behance: "Behance",
+        rodape_direitos: "© 2025 Pedro Henrique. Todos os direitos reservados.",
+        
+        // Título da página
+        titulo_pagina: "Pedro Pontes - Game Developer Tech Artist"
+    },
+    en: {
+        // Header
+        nome_titulo: "Pedro Pontes",
+        menu_inicio: "Home",
+        menu_sobre: "About Me",
+        menu_habilidades: "Skills",
+        menu_projetos: "Projects",
+        menu_shaders: "Shaders",
+        menu_contato: "Contact",
+        
+        // Introdução
+        introducao_titulo: "HI, I'M",
+        nome_destaque: "PEDRO PONTES",
+        card_game_dev: "Game Dev.",
+        card_tech_artist: "Tech Artist",
+        
+        // Sobre Mim
+        sobre_mim_titulo: "About Me",
+        sobre_mim_texto: "I'm a Tech Artist specialized in game development, focused on shader creation, visual effects and technical art integration in engines like Unity and Unreal. Combining art and programming, I aim to elevate the visual experience of games.",
+        
+        // Contato
+        contato_email: "Email",
+        contato_artstation: "ArtStation",
+        contato_linkedin: "LinkedIn",
+        contato_behance: "Behance",
+        contato_github: "GitHub",
+        contato_telefone: "(+55) 11 99752-6474",
+        
+        // Habilidades
+        hard_skills_titulo: "Hard Skills",
+        soft_skills_titulo: "Soft Skills",
+        soft_skill_1: "Time Management",
+        soft_skill_2: "Adaptability",
+        soft_skill_3: "Effective Communication",
+        soft_skill_4: "Teamwork",
+        soft_skill_5: "Problem Solving",
+        
+        // Projetos
+        projetos_titulo: "PROJECTS",
+        projetos_subtitulo: "Projetos que trabalhei durante minha carreira",
+        projeto_1_titulo: "Kids Coloring Book and Drawing",
+        projeto_1_descricao: "Developed an educational Unity game featuring dynamic menus, color selection, and painting tools (brushes, glitter, textures). Integrated a touch/mouse painting plugin with artwork saving (JSON) and sharing. Optimized for mobile and desktop with visual/audio feedback. Tech stack: C#, Unity UI, Shaders, DOTween. Focused on child-friendly usability and creativity.",
+        projeto_2_titulo: "Toy Defense",
+        projeto_2_descricao: "As a college project, I developed a complete menu animation system in Unity, creating fluid and interactive screen transitions. In Maya, I worked on character animation, exploring professional techniques to achieve expressive, natural movements. Completed in under six months, this project earned recognition as the best in the course for its technical quality and creative application of animation principles.",
+        projeto_3_titulo: "Sokowinter",
+        projeto_3_descricao: "In just 2 months, I successfully completed the full console port of this Sokoban-style puzzle game to Nintendo Switch, PS4 and Xbox One. Developed cross-platform save systems, adapted controls including Switch-exclusive touch functionality, and implemented trophy/achievement systems for Sony and Microsoft platforms. Learned and applied Unity's new input system during the process, ensuring consistent and optimized gameplay experience across all platforms while overcoming console-specific technical challenges within the tight deadline.",
+        projeto_4_titulo: "Astrea: Six-Sided Oracles",
+        projeto_4_descricao: "Completed the Xbox One port and also developed the iOS, Android, and WebGL ports, focusing on performance optimization, adaptive controls for different screens, and achievements across all platforms. The game reached over 10,000 downloads on Android and climbed to top 7 in the card charts on the App Store.",
+        projeto_5_titulo: "Hit It Back",
+        projeto_5_descricao: "Contributed to the game's development with a focus on UI, gameplay, and stability. Built the menu animations using tweens, creating smooth screen transitions, panel enter/exit animations, and visual button feedback for more fluid, responsive navigation. Implemented new gameplay mechanics, integrating them with the game's existing systems, and tracked down and fixed bugs to deliver a more polished, consistent experience for the Steam release.",
+        botao_ver_projeto: "View Project",
+        
+        // Shaders
+        shaders_titulo: "SHADER",
+        shaders_subtitulo: "They are shaders I made during my studies with Shader Graph and HLSL.",
+        shader_1_titulo: "Shader Cloth",
+        shader_1_descricao: "Shader that simulates cloth ilumination using the cloth simulation system in unreal engine.",
+        shader_2_titulo: "Shader Stone with Grass",
+        shader_2_descricao: "Shader that changes the position of the grass and the position on the stone based on stone position.",
+        shader_3_titulo: "Shader Flipbook",
+        shader_3_descricao: "shader that do animation of sprites using blueprint",
+        shader_4_titulo: "Shader Water",
+        shader_4_descricao: "Shader that simulates water animation on a pool",
+        shader_5_titulo: "Shader Ice",
+        shader_5_descricao: "Shader that simulates a ice cube",
+        botao_ver_github: "View on GitHub",
+        
+        // Rodapé
+        rodape_titulo: "LET'S WORK ON",
+        rodape_subtitulo: "a project together!",
+        botao_linkedin: "LinkedIn",
+        botao_github: "GitHub",
+        botao_artstation: "ArtStation",
+        botao_behance: "Behance",
+        rodape_direitos: "© 2025 Pedro Henrique. All rights reserved.",
+        
+        // Título da página
+        titulo_pagina: "Pedro Pontes - Game Developer Tech Artist"
+    }
+};
