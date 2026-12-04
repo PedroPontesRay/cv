@@ -84,68 +84,66 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-const languageicons = [
-    "Images/Icons/Icon-Eng.svg",
-    "Images/Icons/Icon-Ptbr.svg"
-];
-let currentId = 0;
+// Idiomas disponíveis, na ordem em que o botão alterna entre eles.
+// O ícone do botão mostra a bandeira do idioma ATUAL.
+const languages = ["pt", "en", "es"];
+const languageIcons = {
+    pt: "Images/Icons/Icon-Ptbr.svg",
+    en: "Images/Icons/Icon-Eng.svg",
+    es: "Images/Icons/Icon-Es.svg"
+};
 
 const languageToggleButton = document.getElementById("languageToggle");
+const languageIcon = document.getElementById("language-icon");
 
-async function languageIconToggle() {
-    const image = document.getElementById("language-icon");
-    
-    // Adiciona classe para fade-out
-    image.classList.add('fade-out');
-    
-    // Espera a transição terminar (300ms para combinar com o CSS)
+function nextLanguage(lang) {
+    const index = languages.indexOf(lang);
+    return languages[(index + 1) % languages.length];
+}
+
+function updateLanguageIcon(lang) {
+    languageIcon.src = languageIcons[lang];
+    languageIcon.alt = lang.toUpperCase();
+}
+
+async function animateLanguageIcon(lang) {
+    // fade-out, troca a imagem, fade-in com um pequeno "pop"
+    languageIcon.classList.add('fade-out');
     await new Promise(resolve => setTimeout(resolve, 300));
-    
-    // Muda a imagem
-    currentId = (currentId + 1) % languageicons.length;
-    image.src = languageicons[currentId];
-    
-    // Remove a classe para fade-in
-    image.classList.remove('fade-out');
-    
-    // Opcional: pequena animação de "pop" quando aparece
-    image.style.transform = 'scale(1.1)';
+    updateLanguageIcon(lang);
+    languageIcon.classList.remove('fade-out');
+    languageIcon.style.transform = 'scale(1.1)';
     setTimeout(() => {
-        image.style.transform = 'scale(1)';
+        languageIcon.style.transform = 'scale(1)';
     }, 100);
 }
 
-languageToggleButton.addEventListener("click", languageIconToggle);
-
 function changeLanguage(lang) {
+    if (!translations[lang]) lang = "pt";
     const elements = document.querySelectorAll("[data-lang]");
     elements.forEach(element => {
         const key = element.getAttribute("data-lang");
-        if (translations[lang] && translations[lang][key]) {
+        if (translations[lang][key]) {
             element.textContent = translations[lang][key];
         }
     });
     // Atualiza o atributo lang do HTML
     document.documentElement.lang = lang;
+    return lang;
 }
 
 // Carrega o idioma salvo ou o padrão (pt) ao iniciar
-const savedLang = localStorage.getItem("language") || "pt";
-changeLanguage(savedLang);
+const savedLang = changeLanguage(localStorage.getItem("language") || "pt");
+updateLanguageIcon(savedLang);
 
 function toggleLanguage() {
-    const currentLang = document.documentElement.lang || 'pt';
-    const newLang = currentLang === 'pt' ? 'en' : 'pt'; // Alterna entre pt e en
-    
-    changeLanguage(newLang);
-    
-    // Opcional: salvar preferência
+    const currentLang = languages.includes(document.documentElement.lang) ? document.documentElement.lang : 'pt';
+    const newLang = changeLanguage(nextLanguage(currentLang));
     localStorage.setItem('language', newLang);
-    
-    return newLang; // Retorna o novo idioma
+    animateLanguageIcon(newLang);
+    return newLang;
 }
 
-// Modificação principal: corrige o event listener do botão
 languageToggleButton.addEventListener("click", toggleLanguage);
 
 // Menu mobile
