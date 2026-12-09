@@ -80,8 +80,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     animateElements.forEach(element => {
-        observer.observe(element);
+        // As faixas de estrelas são altas demais para ficarem 50% visíveis;
+        // elas usam o observer abaixo
+        if (!element.classList.contains('stars-band')) observer.observe(element);
     });
+
+    // Faixas de estrelas: aparecem quando o topo delas passa do meio da tela
+    const starsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                starsObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        rootMargin: '0px 0px -50% 0px',
+        threshold: 0
+    });
+
+    document.querySelectorAll('.stars-band').forEach(band => starsObserver.observe(band));
 });
 
 // Idiomas disponíveis, na ordem em que o botão alterna entre eles.

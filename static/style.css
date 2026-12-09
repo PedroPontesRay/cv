@@ -21,7 +21,7 @@
     --link-color: #66b3ff;
     --name-color: #A9CFE5;
     --linedivider-color: #ffffff;
-    --background-image: url('../Images/Background/Dark_bg.svg');
+    --background-image: url('../Images/Background/bg%20azul%20+30_.svg');
     --shader-unselected-card-background: url('../Images/Background/Cards/Card_Un_Dark_Bg.svg');
     --shader-selected-card-background: url('../Images/Background/Cards/Card_Se_Dark_Bg.svg');
 
@@ -64,7 +64,8 @@
     --link-color: #66b3ff;
     --name-color: #12577B;
     --linedivider-color: #000000;
-    --background-image: url('../Images/Background/Light_bg.svg');
+    --background-image: none;
+    background-color: #ffffff;
     --shader-unselected-card-background: url('../Images/Background/Cards/Card_Un_Light_Bg.svg');
     --shader-selected-card-background: url('../Images/Background/Cards/Card_Se_Light_Bg.svg');
 
@@ -114,6 +115,111 @@ body {
     overflow-x: hidden;
     margin: 0;
     padding: 0;
+
+    /* Cria um contexto de empilhamento: os blurs (z-index -1) ficam
+       acima do fundo do body e abaixo do conteúdo */
+    position: relative;
+    z-index: 0;
+}
+
+/* Blurs decorativos: camada fixa atrás do conteúdo, cada um cruzando a tela em loop */
+.blur-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.blur {
+    position: absolute;
+    left: 0;
+    width: clamp(480px, 70vw, 1100px);
+    height: auto;
+    opacity: 0.55;
+    will-change: transform;
+    animation: blur-drift 30s ease-in-out infinite alternate;
+}
+
+/* Vai da borda esquerda (metade para fora) até a borda direita (metade para fora) */
+@keyframes blur-drift {
+    from { transform: translateX(-50%); }
+    to   { transform: translateX(calc(100vw - 50%)); }
+}
+
+.blur-1 { top: -10%; animation-duration: 34s; }
+.blur-2 { top: 25%;  animation-duration: 42s; animation-delay: -12s; animation-direction: alternate-reverse; }
+.blur-3 { top: 55%;  animation-duration: 38s; animation-delay: -20s; }
+.blur-4 { top: 5%;   animation-duration: 46s; animation-delay: -6s;  animation-direction: alternate-reverse; width: clamp(380px, 55vw, 860px); }
+.blur-5 { top: 70%;  animation-duration: 40s; animation-delay: -28s; animation-direction: alternate-reverse; }
+.blur-6 { top: 40%;  animation-duration: 50s; animation-delay: -35s; }
+
+[data-theme="light"] .blur {
+    opacity: 0.35;
+}
+
+/* Estrelas decorativas: cada uma fica num espaço vazio da sua seção,
+   atrás do conteúdo. A entrada (subindo + fade) vem da classe .animate-on-scroll */
+.skills,
+.projects {
+    position: relative;
+}
+
+.star {
+    position: absolute;
+    z-index: -1;
+    width: clamp(110px, 16vw, 240px);
+    height: auto;
+    pointer-events: none;
+}
+
+.star-1 { left: 8%; bottom: 3%; }
+.star-2 { right: 8%; top: 20px; }
+/* A estrela 3 é um item da grade de shaders (ocupa a célula vazia no fim) */
+.shader-grid .star-3 {
+    position: static;
+    order: 99;
+    align-self: center;
+    justify-self: center;
+}
+
+/* O ::after da grade também é um item; vai para depois da estrela */
+.shader-grid::after {
+    order: 100;
+}
+
+/* Campo de estrelas: 3 faixas empilhadas que cobrem a página inteira.
+   Cada faixa mostra o seu terço do stars.svg (o .stars-fill tem a altura
+   da página toda e é deslocado para cima), então juntas formam um campo contínuo. */
+.stars-band {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 33.334%;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.stars-band-1 { top: 0; }
+.stars-band-2 { top: 33.333%; }
+.stars-band-3 { top: 66.666%; }
+
+.stars-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 300%;
+    background: url('../Images/Background/stars.svg') top center / 100% auto repeat-y;
+}
+
+.stars-band-2 .stars-fill { top: -100%; }
+.stars-band-3 .stars-fill { top: -200%; }
+
+/* Estrelas brancas não aparecem no fundo branco do tema light */
+[data-theme="light"] .stars-band {
+    display: none;
 }
 
 .container {
