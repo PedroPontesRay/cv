@@ -986,7 +986,9 @@ span,
     /* Centralizar a imagem */
     border-radius: 10px;
     overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    /* o hover usa "translate" (separado do "transform" da animação de entrada) */
+    transition: translate 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
     width: 352px;
     /* Largura fixa */
     aspect-ratio: 352 / 544;
@@ -1029,9 +1031,46 @@ span,
     color: var(--shader-selected-description-card-color);
 }
 
-.shader-card:hover {
+/* Fundo "selecionado" numa camada própria que aparece com fade
+   (trocar background-image direto no hover não tem transição) */
+.shader-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
     background-image: var(--shader-selected-card-background);
-    transform: translateY(-5px);
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.shader-card:hover::before {
+    opacity: 1;
+}
+
+.shader-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.shader-card h3,
+.shader-card p {
+    transition: color 0.4s ease;
+}
+
+.shader-card:hover {
+    translate: 0 -6px;
+}
+
+/* Junta a transição da entrada ao rolar com a do hover (senão uma apaga a outra) */
+.shader-card.animate-on-scroll {
+    transition:
+        opacity 0.9s ease-out,
+        transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.9s ease-out,
+        translate 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.5s ease;
 }
 
 .shader-card .link-button {
@@ -1526,8 +1565,9 @@ span,
         background-size: 100% 100%;
     }
 
-    .shader-card:hover {
+    .shader-card::before {
         background-image: var(--project-selected-card-background-mobile);
+        background-size: 100% 100%;
     }
 
     .shader-image img {
