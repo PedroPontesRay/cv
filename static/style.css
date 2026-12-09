@@ -155,37 +155,46 @@ body {
 .blur-6 { top: 40%;  animation-duration: 50s; animation-delay: -35s; }
 
 [data-theme="light"] .blur {
-    opacity: 0.35;
+    /* No fundo branco as cores somem; mais opacidade e saturação */
+    opacity: 0.9;
+    filter: saturate(1.8);
 }
 
-/* Estrelas decorativas: cada uma fica num espaço vazio da sua seção,
-   atrás do conteúdo. A entrada (subindo + fade) vem da classe .animate-on-scroll */
+/* Estrelas decorativas: ficam nas bordas da seção de projetos,
+   atrás dos cards. A entrada (subindo + giro) vem da classe .animate-on-scroll */
 .skills,
 .projects {
     position: relative;
 }
 
 .star {
+    /* Tamanho da estrela (quase a altura de um card de projeto) */
+    --star-size: clamp(150px, 26vw, 360px);
+
     position: absolute;
     z-index: -1;
-    width: clamp(110px, 16vw, 240px);
+    width: var(--star-size);
     height: auto;
+    /* centraliza a estrela verticalmente no ponto definido pelo top */
+    margin-top: calc(var(--star-size) / -2);
     pointer-events: none;
 }
 
-.star-1 { left: 8%; bottom: 3%; }
-.star-2 { right: 8%; top: 20px; }
-/* A estrela 3 é um item da grade de shaders (ocupa a célula vazia no fim) */
-.shader-grid .star-3 {
-    position: static;
-    order: 99;
-    align-self: center;
-    justify-self: center;
+/* Como no Figma: estrela inteira visível, encostada na borda da tela e
+   com a maior parte por cima da área dos cards (atrás deles).
+   top = altura na seção de projetos (% da seção) */
+.star-3 { right: 2%; top: 28%; } /* direita, entre o 1º e o 2º card */
+.star-1 { left:  2%; top: 64%; } /* esquerda, entre o 3º e o 4º card */
+.star-2 { right: 2%; top: 94%; } /* direita, na parte de baixo do 5º card */
+
+/* Ao aparecer, as estrelas sobem e dão um giro de 360° */
+.star.animate-on-scroll {
+    transform: translateY(50px) rotate(0deg);
+    transition: opacity 0.8s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s ease-out;
 }
 
-/* O ::after da grade também é um item; vai para depois da estrela */
-.shader-grid::after {
-    order: 100;
+.star.animate-on-scroll.visible {
+    transform: translateY(0) rotate(360deg);
 }
 
 /* Campo de estrelas: 3 faixas empilhadas que cobrem a página inteira.
@@ -1200,18 +1209,29 @@ span,
 }
 
 /* Esconde os elementos inicialmente */
+/* Entrada ao rolar: começa um pouco abaixo, levemente menor e desfocado,
+   e "assenta" no lugar com uma curva que desacelera no final */
 .animate-on-scroll {
     opacity: 0;
-    transform: translateY(50px);
-    /* Começa 50px abaixo */
-    transition: opacity 0.8s ease, transform 0.8s ease;
+    transform: translateY(60px) scale(0.96);
+    filter: blur(8px);
+    transition:
+        opacity 0.9s ease-out,
+        transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.9s ease-out;
 }
 
 /* Quando os elementos estiverem visíveis */
 .animate-on-scroll.visible {
     opacity: 1;
-    transform: translateY(0);
-    /* Volta à posição original */
+    transform: translateY(0) scale(1);
+    /* "none" (e não blur(0)) para não criar efeitos colaterais de layout */
+    filter: none;
+}
+
+/* As faixas do campo de estrelas são enormes: sem desfoque (pesado) */
+.stars-band.animate-on-scroll {
+    filter: none;
 }
 
 /* Ajustes para telas menores */

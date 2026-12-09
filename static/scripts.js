@@ -80,12 +80,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     animateElements.forEach(element => {
-        // As faixas de estrelas são altas demais para ficarem 50% visíveis;
-        // elas usam o observer abaixo
-        if (!element.classList.contains('stars-band')) observer.observe(element);
+        // As faixas de estrelas (altas demais para ficarem 50% visíveis) e os
+        // elementos de estrela usam o observer abaixo, que dispara no meio da tela
+        if (!element.matches('.stars-band, .star')) observer.observe(element);
     });
 
-    // Faixas de estrelas: aparecem quando o topo delas passa do meio da tela
+    // Faixas e elementos de estrela: aparecem quando o topo deles passa do meio da tela
     const starsObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
         threshold: 0
     });
 
-    document.querySelectorAll('.stars-band').forEach(band => starsObserver.observe(band));
+    document.querySelectorAll('.stars-band, .star').forEach(el => starsObserver.observe(el));
 });
 
 // Idiomas disponíveis, na ordem em que o botão alterna entre eles.
