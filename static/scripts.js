@@ -25,7 +25,8 @@ function updateProfilePic(theme) {
     }
 }
 
-updateProfilePic(savedTheme);
+// Usa o tema já aplicado (savedTheme é null na primeira visita)
+updateProfilePic(document.documentElement.getAttribute('data-theme'));
 
 // Configura o ícone do botão de alternância com base no tema atual
 if (document.documentElement.getAttribute('data-theme') === 'dark') {
@@ -35,10 +36,8 @@ if (document.documentElement.getAttribute('data-theme') === 'dark') {
 }
 
 // Função para alternar entre os temas
-themeToggle.addEventListener('click', () => {
-const currentTheme = document.documentElement.getAttribute('data-theme');
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    
+function applyTheme(newTheme) {
+
     // Atualiza o atributo no HTML
     document.documentElement.setAttribute('data-theme', newTheme);
     
@@ -52,6 +51,25 @@ const currentTheme = document.documentElement.getAttribute('data-theme');
     themeToggle.innerHTML = newTheme === 'dark'
         ? '<i class="fa-solid fa-sun" style="color: #ffffff;"></i>'
         : '<i class="fa-solid fa-moon" style="color: #ffffff;"></i>';
+}
+
+themeToggle.addEventListener('click', () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+    // Transição suave entre os temas: a página inteira faz um crossfade
+    // (inclusive imagens de fundo, que não dá para animar só com CSS).
+    if (document.startViewTransition) {
+        document.startViewTransition(() => applyTheme(newTheme));
+        return;
+    }
+
+    // Navegadores sem View Transitions: anima só cores, fundos e bordas
+    const root = document.documentElement;
+    root.classList.add('theme-transition');
+    applyTheme(newTheme);
+    clearTimeout(root._themeTimer);
+    root._themeTimer = setTimeout(() => root.classList.remove('theme-transition'), 700);
 });
 
 // Rolagem suave para as seções
@@ -153,10 +171,46 @@ function changeLanguage(lang) {
 const savedLang = changeLanguage(localStorage.getItem("language") || "pt");
 updateLanguageIcon(savedLang);
 
+// Troca de idioma com animação: os textos que mudam somem (fade + leve
+// desfoque para cima), trocam e reaparecem. Usa a Web Animations API para
+// não interferir nas transições CSS que os elementos já têm.
+let languageAnimToken = 0;
+
+async function animateTextChange(lang) {
+    const token = ++languageAnimToken;
+    const changing = [...document.querySelectorAll('[data-lang]')].filter(el => {
+        const text = translations[lang] && translations[lang][el.getAttribute('data-lang')];
+        return text && text !== el.textContent;
+    });
+
+    const out = { duration: 200, easing: 'ease-in', fill: 'forwards' };
+    const fadeOut = Promise.all(changing.map(el => el.animate([
+        { opacity: 1, filter: 'blur(0)', transform: 'translateY(0)' },
+        { opacity: 0, filter: 'blur(4px)', transform: 'translateY(-6px)' }
+    ], out).finished.catch(() => {})));
+    // Garantia: o texto troca mesmo se a animação não terminar (aba em segundo plano etc.)
+    await Promise.race([fadeOut, new Promise(r => setTimeout(r, 260))]);
+
+    // Outro clique começou no meio: ele cuida da troca
+    if (token !== languageAnimToken) return;
+
+    changeLanguage(lang);
+    changing.forEach(el => {
+        el.getAnimations().forEach(a => a.cancel());
+        el.animate([
+            { opacity: 0, filter: 'blur(4px)', transform: 'translateY(6px)' },
+            { opacity: 1, filter: 'blur(0)', transform: 'translateY(0)' }
+        ], { duration: 350, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+    });
+}
+
 function toggleLanguage() {
     const currentLang = languages.includes(document.documentElement.lang) ? document.documentElement.lang : 'pt';
-    const newLang = changeLanguage(nextLanguage(currentLang));
+    const newLang = translations[nextLanguage(currentLang)] ? nextLanguage(currentLang) : 'pt';
+    // Atualiza o idioma já, para cliques rápidos seguirem a ordem certa
+    document.documentElement.lang = newLang;
     localStorage.setItem('language', newLang);
+    animateTextChange(newLang);
     animateLanguageIcon(newLang);
     return newLang;
 }
