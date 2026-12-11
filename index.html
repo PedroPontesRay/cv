@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,14 +8,17 @@
     <link rel="stylesheet" href="static/style.css">
     <script src="https://kit.fontawesome.com/2e4ef61ab0.js" crossorigin="anonymous"></script>
     <link rel="icon" type="image/png" href="Images/favicon.png">
-    
+
     <!-- Fontes: Inconsolata + Titillium Web (uma requisição só, sem itálicos que não são usados) e Reem Kufi -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Titillium+Web:wght@200;300;400;600;700;900&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Titillium+Web:wght@200;300;400;600;700;900&display=swap"
+        rel="stylesheet">
     <link href="https://fonts.cdnfonts.com/css/reem-kufi" rel="stylesheet">
 
 </head>
+
 <body>
     <!-- Blurs decorativos animados (fundo) -->
     <div class="blur-bg" aria-hidden="true">
@@ -28,15 +32,21 @@
 
     <!-- Campo de estrelas (stars.svg) dividido em 3 faixas ao longo da página;
          cada faixa aparece subindo quando o topo dela chega no meio da tela -->
-    <div class="stars-band stars-band-1 animate-on-scroll" aria-hidden="true"><div class="stars-fill"></div></div>
-    <div class="stars-band stars-band-2 animate-on-scroll" aria-hidden="true"><div class="stars-fill"></div></div>
-    <div class="stars-band stars-band-3 animate-on-scroll" aria-hidden="true"><div class="stars-fill"></div></div>
+    <div class="stars-band stars-band-1 animate-on-scroll" aria-hidden="true">
+        <div class="stars-fill"></div>
+    </div>
+    <div class="stars-band stars-band-2 animate-on-scroll" aria-hidden="true">
+        <div class="stars-fill"></div>
+    </div>
+    <div class="stars-band stars-band-3 animate-on-scroll" aria-hidden="true">
+        <div class="stars-fill"></div>
+    </div>
 
     <!-- Header -->
     <header>
         <div class="container-header">
             <h1 data-lang="nome_titulo">Pedro Pontes</h1>
-            
+
             <nav>
                 <ul class="nav-center">
                     <li><a href="#inicio" data-lang="menu_inicio">Início</a></li>
@@ -47,7 +57,8 @@
                 </ul>
                 <ul class="nav-right">
                     <li><button id="theme-toggle"><i class="fa-solid fa-moon" style="color: #ffffff;"></i></button></li>
-                    <li><button class="button-language" id="languageToggle" value="en"><img id="language-icon" src="Images/Icons/Icon-Ptbr.svg" alt="PT"></button></li>
+                    <li><button class="button-language" id="languageToggle" value="en"><img id="language-icon"
+                                src="Images/Icons/Icon-Ptbr.svg" alt="PT"></button></li>
                     <li><a href="#contato" class="footer-button" data-lang="menu_contato">Contato</a></li>
                 </ul>
             </nav>
@@ -56,7 +67,7 @@
                 <i class="fa-solid fa-bars"></i>
             </button>
         </div>
-        
+
         <!-- Menu mobile (overlay) -->
         <div class="mobile-menu" id="mobileMenu">
             <button class="close-menu" id="closeMenu">
@@ -79,7 +90,7 @@
                 <img id="profile-pic" class="pfp" alt="Pedro Pontes">
             </div>
             <h2 class="intro-title">
-                <span class="before-highlight-name" data-lang="introducao_titulo">OLÁ, EU SOU</span> 
+                <span class="before-highlight-name" data-lang="introducao_titulo">OLÁ, EU SOU</span>
                 <span class="highlight-name" data-lang="nome_destaque">PEDRO PONTES</span>
             </h2>
             <div class="intro-cards">
@@ -100,7 +111,9 @@
                     <div class="about-me" id="sobre">
                         <h3 data-lang="sobre_mim_titulo">Sobre Mim</h3>
                         <p data-lang="sobre_mim_texto">
-                            Sou um Tech Artist especializado em desenvolvimento de jogos, com foco em criação de shaders, efeitos visuais e integração de arte técnica em engines como Unity e Unreal. Combinando arte e programação, busco elevar a experiência visual dos jogos.
+                            Sou um Tech Artist especializado em desenvolvimento de jogos, com foco em criação de
+                            shaders, efeitos visuais e integração de arte técnica em engines como Unity e Unreal.
+                            Combinando arte e programação, busco elevar a experiência visual dos jogos.
                         </p>
                     </div>
                     <section id="contato" class="contact">
@@ -109,20 +122,28 @@
                                 <a href="mailto:pedrohenripn@gmail.com" class="contact-link">
                                     <i class="fa-solid fa-envelope"></i> <span data-lang="contato_email">E-mail</span>
                                 </a>
-                                <a href="https://www.artstation.com/pedrohenrique12" class="contact-link" target="_blank" rel="noopener noreferrer">
-                                    <i class="fa-brands fa-artstation"></i> <span data-lang="contato_artstation">ArtStation</span>
+                                <a href="https://www.artstation.com/pedrohenrique12" class="contact-link"
+                                    target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-artstation"></i> <span
+                                        data-lang="contato_artstation">ArtStation</span>
                                 </a>
-                                <a href="https://www.linkedin.com/in/pedro-pontes-b80784176/" class="contact-link" target="_blank" rel="noopener noreferrer">
-                                    <i class="fa-brands fa-linkedin-in"></i> <span data-lang="contato_linkedin">LinkedIn</span>
+                                <a href="https://www.linkedin.com/in/pedro-pontes-b80784176/" class="contact-link"
+                                    target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-linkedin-in"></i> <span
+                                        data-lang="contato_linkedin">LinkedIn</span>
                                 </a>
-                                <a href="https://behance.net/pedro-pontes" class="contact-link" target="_blank" rel="noopener noreferrer">
-                                    <i class="fa-brands fa-behance"></i> <span data-lang="contato_behance">Behance</span>
+                                <a href="https://behance.net/pedro-pontes" class="contact-link" target="_blank"
+                                    rel="noopener noreferrer">
+                                    <i class="fa-brands fa-behance"></i> <span
+                                        data-lang="contato_behance">Behance</span>
                                 </a>
-                                <a href="https://github.com/PedroPontesRay" class="contact-link" target="_blank" rel="noopener noreferrer">
+                                <a href="https://github.com/PedroPontesRay" class="contact-link" target="_blank"
+                                    rel="noopener noreferrer">
                                     <i class="fa-brands fa-github"></i> <span data-lang="contato_github">GitHub</span>
                                 </a>
                                 <a class="contact-link">
-                                    <i class="fa-solid fa-phone"></i> <span data-lang="contato_telefone">(+55) 11 99752-6474</span>
+                                    <i class="fa-solid fa-phone"></i> <span data-lang="contato_telefone">(+55) 11
+                                        99752-6474</span>
                                 </a>
                             </div>
                         </div>
@@ -130,17 +151,19 @@
                 </div>
 
                 <div class="vertical-divider"></div>
-    
+
                 <!-- Segunda Coluna: Hard Skills e Soft Skills -->
                 <div class="column">
                     <div class="hard-skills">
                         <h3 data-lang="hard_skills_titulo">Hard Skills</h3>
                         <div class="software-icons">
                             <img src="Images/Icons/Unity.webp" loading="lazy" alt="Unity" title="Unity">
-                            <img src="Images/Icons/Unreal.webp" loading="lazy" alt="Unreal Engine" title="Unreal Engine">
+                            <img src="Images/Icons/Unreal.webp" loading="lazy" alt="Unreal Engine"
+                                title="Unreal Engine">
                             <img src="Images/Icons/Blender.webp" loading="lazy" alt="Blender" title="Blender">
                             <img src="Images/Icons/Maya.webp" loading="lazy" alt="Maya" title="Maya">
-                            <img src="Images/Icons/Ps.webp" loading="lazy" alt="Substance Painter" title="Substance Painter">
+                            <img src="Images/Icons/Ps.webp" loading="lazy" alt="Substance Painter"
+                                title="Substance Painter">
                             <img src="Images/Icons/Houdini.webp" loading="lazy" alt="Houdini" title="Houdini">
                             <img src="Images/Icons/Csharp.webp" loading="lazy" alt="csharp" title="csharp">
                             <img src="Images/Icons/C++.webp" loading="lazy" alt="c++" title="cplus plus">
@@ -176,7 +199,8 @@
                 <div class="project-image">
                     <div class="carousel" data-carousel tabindex="0" aria-roledescription="carrossel">
                         <div class="carousel-track">
-                            <div class="carousel-slide"><img src="Images/Projetos/Projetos/astrea.webp" loading="lazy" alt="Astrea: Six-Sided Oracles"></div>
+                            <div class="carousel-slide"><img src="Images/Projetos/Projetos/astrea.webp" loading="lazy"
+                                    alt="Astrea: Six-Sided Oracles"></div>
                             <!-- Trailer de lançamento (GameTrailers) -->
                             <div class="carousel-slide" data-youtube="https://youtu.be/6k_o7xwnZCU"></div>
                             <!-- Trailer de anúncio nos consoles (ID@Xbox) -->
@@ -196,8 +220,9 @@
                         <span data-lang="projeto_4_titulo"></span>
                         <p data-lang="projeto_4_descricao"></p>
                     </h3>
-                    
-                    <a href="https://store.steampowered.com/app/1755830/Astrea_SixSided_Oracles/" target="_blank" rel="noopener noreferrer" class="link-button">
+
+                    <a href="https://store.steampowered.com/app/1755830/Astrea_SixSided_Oracles/" target="_blank"
+                        rel="noopener noreferrer" class="link-button">
                         <span data-lang="botao_ver_projeto">Ver Projeto</span>
                         <span class="arrow">→</span>
                     </a>
@@ -207,7 +232,9 @@
                 <div class="project-image">
                     <div class="carousel" data-carousel tabindex="0" aria-roledescription="carrossel">
                         <div class="carousel-track">
-                            <div class="carousel-slide"><img src="Images/Projetos/Projetos/Hit-it-Back-Game-Steam-2718513177.webp" loading="lazy" alt="Hit-it-Back"></div>
+                            <div class="carousel-slide"><img
+                                    src="Images/Projetos/Projetos/Hit-it-Back-Game-Steam-2718513177.webp" loading="lazy"
+                                    alt="Hit-it-Back"></div>
                             <!-- Trailer oficial (Sue The Real, estúdio do jogo) -->
                             <div class="carousel-slide" data-youtube="https://youtu.be/4B8jwjOln44"></div>
                             <!-- Gameplay no PC (menus e partidas) -->
@@ -220,8 +247,9 @@
                         <span data-lang="projeto_5_titulo"></span>
                         <p data-lang="projeto_5_descricao"></p>
                     </h3>
-                    
-                    <a href="https://store.steampowered.com/app/3487620/Hit_It_Back/" target="_blank" rel="noopener noreferrer" class="link-button">
+
+                    <a href="https://store.steampowered.com/app/3487620/Hit_It_Back/" target="_blank"
+                        rel="noopener noreferrer" class="link-button">
                         <span data-lang="botao_ver_projeto">Ver Projeto</span>
                         <span class="arrow">→</span>
                     </a>
@@ -231,7 +259,8 @@
                 <div class="project-image">
                     <div class="carousel" data-carousel tabindex="0" aria-roledescription="carrossel">
                         <div class="carousel-track">
-                            <div class="carousel-slide"><img src="Images/Projetos/Projetos/Kids.webp" loading="lazy" alt="Kids Coloring Book"></div>
+                            <div class="carousel-slide"><img src="Images/Projetos/Projetos/Kids.webp" loading="lazy"
+                                    alt="Kids Coloring Book"></div>
                             <div class="carousel-slide" data-youtube="https://youtu.be/Yoypk9OdzFY"></div>
                             <div class="carousel-slide" data-youtube="https://youtu.be/uHuHQ7YA8KI"></div>
                             <div class="carousel-slide" data-youtube="https://youtu.be/LysOMrcTF8Q"></div>
@@ -243,38 +272,20 @@
                         <span data-lang="projeto_1_titulo">Kids Coloring Book and Drawing</span>
                         <p data-lang="projeto_1_descricao">Um jogo de colorir que fiz como freelancer em 2024.</p>
                     </h3>
-                    
-                    <a href="https://apps.apple.com/br/app/kids-coloring-book-and-drawing/id6736394913?l=en-GB" target="_blank" rel="noopener noreferrer" class="link-button">
+
+                    <a href="https://apps.apple.com/br/app/kids-coloring-book-and-drawing/id6736394913?l=en-GB"
+                        target="_blank" rel="noopener noreferrer" class="link-button">
                         <span data-lang="botao_ver_projeto">Ver Projeto</span>
                         <span class="arrow">→</span>
                     </a>
                 </div>
             </div>
-            <div class="project-card animate-on-scroll">
+            <div class="project-card  animate-on-scroll">
                 <div class="project-image">
                     <div class="carousel" data-carousel tabindex="0" aria-roledescription="carrossel">
                         <div class="carousel-track">
-                            <div class="carousel-slide"><img src="Images/Projetos/Projetos/ToyDefense.webp" loading="lazy" alt="Toy Defense"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3>
-                        <span data-lang="projeto_2_titulo">Toy Defense</span> 
-                        <p data-lang="projeto_2_descricao">Jogo Tower Defense feito inteiramente na Unity.</p>
-                    </h3>
-                    
-                    <a href="https://lekgames.itch.io/toy-defense" target="_blank" rel="noopener noreferrer" class="link-button">
-                        <span data-lang="botao_ver_projeto">Ver Projeto</span>
-                        <span class="arrow">→</span>
-                    </a>
-                </div>
-            </div>
-            <div class="project-card reverse animate-on-scroll">
-                <div class="project-image">
-                    <div class="carousel" data-carousel tabindex="0" aria-roledescription="carrossel">
-                        <div class="carousel-track">
-                            <div class="carousel-slide"><img src="Images/Projetos/Projetos/Sokowinter.webp" loading="lazy" alt="Sokowinter"></div>
+                            <div class="carousel-slide"><img src="Images/Projetos/Projetos/Sokowinter.webp"
+                                    loading="lazy" alt="Sokowinter"></div>
                             <!-- Trailer oficial (QUByte Interactive): Switch, PS4/PS5 e Xbox One/Series -->
                             <div class="carousel-slide" data-youtube="https://youtu.be/4o09gEu7sUs"></div>
                         </div>
@@ -285,13 +296,37 @@
                         <span data-lang="projeto_3_titulo">Sokowinter</span>
                         <p data-lang="projeto_3_descricao">Um jogo de colorir que fiz como freelancer em 2024.</p>
                     </h3>
-                    
-                    <a href="https://store.playstation.com/pt-br/product/UP2158-CUSA45910_00-SOKOWINTER0PS4NA" target="_blank" rel="noopener noreferrer" class="link-button">
+
+                    <a href="https://store.playstation.com/pt-br/product/UP2158-CUSA45910_00-SOKOWINTER0PS4NA"
+                        target="_blank" rel="noopener noreferrer" class="link-button">
                         <span data-lang="botao_ver_projeto">Ver Projeto</span>
                         <span class="arrow">→</span>
                     </a>
                 </div>
             </div>
+            <div class="project-card reverse animate-on-scroll">
+                <div class="project-image">
+                    <div class="carousel" data-carousel tabindex="0" aria-roledescription="carrossel">
+                        <div class="carousel-track">
+                            <div class="carousel-slide"><img src="Images/Projetos/Projetos/ToyDefense.webp"
+                                    loading="lazy" alt="Toy Defense"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>
+                        <span data-lang="projeto_2_titulo">Toy Defense</span>
+                        <p data-lang="projeto_2_descricao">Jogo Tower Defense feito inteiramente na Unity.</p>
+                    </h3>
+
+                    <a href="https://lekgames.itch.io/toy-defense" target="_blank" rel="noopener noreferrer"
+                        class="link-button">
+                        <span data-lang="botao_ver_projeto">Ver Projeto</span>
+                        <span class="arrow">→</span>
+                    </a>
+                </div>
+            </div>
+
         </div>
     </section>
 
@@ -306,24 +341,30 @@
                 <!-- Card 1 -->
                 <div class="shader-card animate-on-scroll">
                     <div class="shader-image">
-                        <img src="Images/Projetos/Shaders/Tecido.webp" data-gif="Images/Projetos/Shaders/Tecido.gif" loading="lazy" alt="Shader 1">
+                        <img src="Images/Projetos/Shaders/Tecido.webp" data-gif="Images/Projetos/Shaders/Tecido.gif"
+                            loading="lazy" alt="Shader 1">
                     </div>
                     <h3 data-lang="shader_1_titulo">Nome do Shader 1</h3>
-                    <p data-lang="shader_1_descricao">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Corrupti architecto, voluptatum sit cupiditate quod omnis eveniet repellat laboriosam a quis?.</p>
-                    <a href="https://github.com/link-para-shader1" class="link-button" target="_blank" rel="noopener noreferrer">
+                    <p data-lang="shader_1_descricao">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Corrupti
+                        architecto, voluptatum sit cupiditate quod omnis eveniet repellat laboriosam a quis?.</p>
+                    <a href="https://github.com/link-para-shader1" class="link-button" target="_blank"
+                        rel="noopener noreferrer">
                         <span data-lang="botao_ver_github">Ver no GitHub</span>
                         <span class="arrow">→</span>
                     </a>
                 </div>
-    
+
                 <!-- Card 2 -->
                 <div class="shader-card animate-on-scroll">
                     <div class="shader-image">
-                        <img src="Images/Projetos/Shaders/Stone.webp" data-gif="Images/Projetos/Shaders/Stone.gif" loading="lazy" alt="Stone Shader">
+                        <img src="Images/Projetos/Shaders/Stone.webp" data-gif="Images/Projetos/Shaders/Stone.gif"
+                            loading="lazy" alt="Stone Shader">
                     </div>
                     <h3 data-lang="shader_2_titulo">Nome do Shader 2</h3>
-                    <p data-lang="shader_2_descricao">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Corrupti architecto, voluptatum sit cupiditate quod omnis eveniet repellat laboriosam a quis?.</p>
-                    <a href="https://github.com/link-para-shader2" class="link-button" target="_blank" rel="noopener noreferrer">
+                    <p data-lang="shader_2_descricao">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Corrupti
+                        architecto, voluptatum sit cupiditate quod omnis eveniet repellat laboriosam a quis?.</p>
+                    <a href="https://github.com/link-para-shader2" class="link-button" target="_blank"
+                        rel="noopener noreferrer">
                         <span data-lang="botao_ver_github">Ver no GitHub</span>
                         <span class="arrow">→</span>
                     </a>
@@ -331,11 +372,14 @@
                 <!-- Card 3 -->
                 <div class="shader-card animate-on-scroll">
                     <div class="shader-image">
-                        <img src="Images/Projetos/Shaders/Flipbook.webp" data-gif="Images/Projetos/Shaders/Flipbook.gif" loading="lazy" alt="Shader 2">
+                        <img src="Images/Projetos/Shaders/Flipbook.webp" data-gif="Images/Projetos/Shaders/Flipbook.gif"
+                            loading="lazy" alt="Shader 2">
                     </div>
                     <h3 data-lang="shader_3_titulo">Nome do Shader 3</h3>
-                    <p data-lang="shader_3_descricao">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Corrupti architecto, voluptatum sit cupiditate quod omnis eveniet repellat laboriosam a quis?.</p>
-                    <a href="https://github.com/link-para-shader2" class="link-button" target="_blank" rel="noopener noreferrer">
+                    <p data-lang="shader_3_descricao">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Corrupti
+                        architecto, voluptatum sit cupiditate quod omnis eveniet repellat laboriosam a quis?.</p>
+                    <a href="https://github.com/link-para-shader2" class="link-button" target="_blank"
+                        rel="noopener noreferrer">
                         <span data-lang="botao_ver_github">Ver no GitHub</span>
                         <span class="arrow">→</span>
                     </a>
@@ -343,11 +387,14 @@
                 <!-- Card 4 -->
                 <div class="shader-card animate-on-scroll">
                     <div class="shader-image">
-                        <img src="Images/Projetos/Shaders/water.webp" data-gif="Images/Projetos/Shaders/water.gif" loading="lazy" alt="Shader 2">
+                        <img src="Images/Projetos/Shaders/water.webp" data-gif="Images/Projetos/Shaders/water.gif"
+                            loading="lazy" alt="Shader 2">
                     </div>
                     <h3 data-lang="shader_4_titulo">Nome do Shader 4</h3>
-                    <p data-lang="shader_4_descricao">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Corrupti architecto, voluptatum sit cupiditate quod omnis eveniet repellat laboriosam a quis?.</p>
-                    <a href="https://github.com/link-para-shader2" class="link-button" target="_blank" rel="noopener noreferrer">
+                    <p data-lang="shader_4_descricao">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Corrupti
+                        architecto, voluptatum sit cupiditate quod omnis eveniet repellat laboriosam a quis?.</p>
+                    <a href="https://github.com/link-para-shader2" class="link-button" target="_blank"
+                        rel="noopener noreferrer">
                         <span data-lang="botao_ver_github">Ver no GitHub</span>
                         <span class="arrow">→</span>
                     </a>
@@ -355,11 +402,14 @@
                 <!-- Card 4 -->
                 <div class="shader-card animate-on-scroll">
                     <div class="shader-image">
-                        <img src="Images/Projetos/Shaders/ice.webp" data-gif="Images/Projetos/Shaders/ice.gif" loading="lazy" alt="Shader 2">
+                        <img src="Images/Projetos/Shaders/ice.webp" data-gif="Images/Projetos/Shaders/ice.gif"
+                            loading="lazy" alt="Shader 2">
                     </div>
                     <h3 data-lang="shader_5_titulo">Nome do Shader 4</h3>
-                    <p data-lang="shader_5_descricao">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Corrupti architecto, voluptatum sit cupiditate quod omnis eveniet repellat laboriosam a quis?.</p>
-                    <a href="https://github.com/link-para-shader2" class="link-button" target="_blank" rel="noopener noreferrer">
+                    <p data-lang="shader_5_descricao">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Corrupti
+                        architecto, voluptatum sit cupiditate quod omnis eveniet repellat laboriosam a quis?.</p>
+                    <a href="https://github.com/link-para-shader2" class="link-button" target="_blank"
+                        rel="noopener noreferrer">
                         <span data-lang="botao_ver_github">Ver no GitHub</span>
                         <span class="arrow">→</span>
                     </a>
@@ -378,24 +428,31 @@
                     <p data-lang="rodape_subtitulo">um projeto juntos!</p>
                 </div>
                 <div class="footer-buttons">
-                    <a href="https://www.linkedin.com/in/pedro-pontes-b80784176/" target="_blank" rel="noopener noreferrer" class="footer-button">
-                        <i class="fa-brands fa-linkedin-in" style="color: #ffffff;"></i> <span data-lang="botao_linkedin">LinkedIn</span>
+                    <a href="https://www.linkedin.com/in/pedro-pontes-b80784176/" target="_blank"
+                        rel="noopener noreferrer" class="footer-button">
+                        <i class="fa-brands fa-linkedin-in" style="color: #ffffff;"></i> <span
+                            data-lang="botao_linkedin">LinkedIn</span>
                     </a>
-                    <a href="https://github.com/PedroPontesRay" target="_blank" rel="noopener noreferrer" class="footer-button">
-                        <i class="fa-brands fa-github" style="color: #ffffff;"></i><span data-lang="botao_github">GitHub</span>
+                    <a href="https://github.com/PedroPontesRay" target="_blank" rel="noopener noreferrer"
+                        class="footer-button">
+                        <i class="fa-brands fa-github" style="color: #ffffff;"></i><span
+                            data-lang="botao_github">GitHub</span>
                     </a>
-                    <a href="https://www.artstation.com/pedrohenrique12" target="_blank" rel="noopener noreferrer" class="footer-button">
-                        <i class="fa-brands fa-artstation" style="color: #ffffff;"></i><span data-lang="botao_artstation">ArtStation</span>
+                    <a href="https://www.artstation.com/pedrohenrique12" target="_blank" rel="noopener noreferrer"
+                        class="footer-button">
+                        <i class="fa-brands fa-artstation" style="color: #ffffff;"></i><span
+                            data-lang="botao_artstation">ArtStation</span>
                     </a>
                     <a href="" target="_blank" rel="noopener noreferrer" class="footer-button">
-                        <i class="fa-brands fa-behance" style="color: #ffffff;"></i><span data-lang="botao_behance">Behance</span>
+                        <i class="fa-brands fa-behance" style="color: #ffffff;"></i><span
+                            data-lang="botao_behance">Behance</span>
                     </a>
                 </div>
             </div>
-            
+
             <!-- Linha Divisória -->
             <div class="footer-divider"></div>
-            
+
             <!-- Texto de Direitos Autorais -->
             <div class="footer-copyright">
                 <p data-lang="rodape_direitos">© 2025 Pedro Henrique. Todos os direitos reservados.</p>
@@ -408,4 +465,5 @@
     <script src="static/shader-gif.js"></script>
     <script src="static/scripts.js"></script>
 </body>
+
 </html>
