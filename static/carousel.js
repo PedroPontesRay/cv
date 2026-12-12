@@ -68,7 +68,7 @@
             dot.type = 'button';
             dot.className = 'carousel-dot';
             dot.setAttribute('aria-label', 'Slide ' + (i + 1));
-            dot.addEventListener('click', () => goTo(i));
+            dot.addEventListener('click', () => goManual(i));
             dots.appendChild(dot);
             return dot;
         });
@@ -79,6 +79,8 @@
         function goTo(i, autoplay = true) {
             index = (i + slides.length) % slides.length;
             track.style.transform = 'translateX(' + (-index * 100) + '%)';
+            // Usado pelo CSS (ex.: esconder a faixa de título quando um vídeo está ativo)
+            root.dataset.index = index;
             dotButtons.forEach((d, n) => d.setAttribute('aria-current', n === index ? 'true' : 'false'));
 
             slides.forEach((slide, n) => {
@@ -100,12 +102,62 @@
             });
         }
 
-        prev.addEventListener('click', () => goTo(index - 1));
-        next.addEventListener('click', () => goTo(index + 1));
+        // ---- Passagem automática com o mouse em cima do card ----
+        // Imagens ficam 3s; vídeos ficam mais tempo para dar para ver um trecho.
+        // Qualquer navegação manual (setas, bolinhas, teclado, arraste) assume o controle.
+        const IMAGE_MS = 3000;
+        const VIDEO_MS = 6000;
+        const hoverArea = root.closest('.project-card') || root;
+        let autoTimer = null;
+        let autoRunning = false;
+        let manual = false;
+
+        function isVideoSlide(slide) {
+            return !!(slide.dataset.youtube || slide.querySelector('video'));
+        }
+
+        function scheduleAuto() {
+            clearTimeout(autoTimer);
+            if (!autoRunning) return;
+            autoTimer = setTimeout(() => {
+                goTo(index + 1);
+                scheduleAuto();
+            }, isVideoSlide(slides[index]) ? VIDEO_MS : IMAGE_MS);
+        }
+
+        function stopAuto() {
+            autoRunning = false;
+            clearTimeout(autoTimer);
+        }
+
+        function goManual(i) {
+            manual = true;
+            stopAuto();
+            goTo(i);
+        }
+
+        if (window.matchMedia('(hover: hover)').matches) {
+            hoverArea.addEventListener('mouseenter', () => {
+                if (manual) return;
+                autoRunning = true;
+                goTo(index + 1); // já passa para o próximo ao entrar
+                scheduleAuto();
+            });
+            hoverArea.addEventListener('mouseleave', () => {
+                const wasAuto = autoRunning;
+                stopAuto();
+                // Se foi a passagem automática, volta para a capa (e para os vídeos)
+                if (wasAuto && index !== 0) goTo(0, false);
+                manual = false;
+            });
+        }
+
+        prev.addEventListener('click', () => goManual(index - 1));
+        next.addEventListener('click', () => goManual(index + 1));
 
         root.addEventListener('keydown', e => {
-            if (e.key === 'ArrowLeft') goTo(index - 1);
-            if (e.key === 'ArrowRight') goTo(index + 1);
+            if (e.key === 'ArrowLeft') goManual(index - 1);
+            if (e.key === 'ArrowRight') goManual(index + 1);
         });
 
         // Arrastar / swipe
@@ -115,7 +167,7 @@
             if (startX === null) return;
             const dx = e.clientX - startX;
             startX = null;
-            if (Math.abs(dx) >= SWIPE_MIN) goTo(index + (dx < 0 ? 1 : -1));
+            if (Math.abs(dx) >= SWIPE_MIN) goManual(index + (dx < 0 ? 1 : -1));
         });
         track.addEventListener('pointercancel', () => { startX = null; });
         // Evita o "arrastar imagem" nativo do navegador
