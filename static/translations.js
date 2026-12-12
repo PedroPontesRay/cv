@@ -21,7 +21,7 @@ const translations = {
         
         // Sobre Mim
         sobre_mim_titulo: "Sobre Mim",
-        sobre_mim_texto: "Sou um Tech Artist especializado em desenvolvimento de jogos, com foco em criação de shaders, efeitos visuais e integração de arte técnica em engines como Unity e Unreal. Combinando arte e programação, busco elevar a experiência visual dos jogos.",
+        sobre_mim_texto: "Sou um Tech Artist com {anos} anos de experiência em desenvolvimento de jogos, com foco em criação de shaders, efeitos visuais e integração de arte técnica em engines como Unity e Unreal. Combinando arte e programação, busco elevar a experiência visual dos jogos.",
         
         // Contato
         contato_email: "E-mail",
@@ -109,7 +109,7 @@ const translations = {
         
         // Sobre Mim
         sobre_mim_titulo: "About Me",
-        sobre_mim_texto: "I'm a Tech Artist specialized in game development, focused on shader creation, visual effects and technical art integration in engines like Unity and Unreal. Combining art and programming, I aim to elevate the visual experience of games.",
+        sobre_mim_texto: "I'm a Tech Artist with {anos} years of experience in game development, focused on shader creation, visual effects and technical art integration in engines like Unity and Unreal. Combining art and programming, I aim to elevate the visual experience of games.",
         
         // Contato
         contato_email: "Email",
@@ -197,7 +197,7 @@ const translations = {
 
         // Sobre Mim
         sobre_mim_titulo: "Sobre Mí",
-        sobre_mim_texto: "Soy un Tech Artist especializado en desarrollo de videojuegos, con enfoque en la creación de shaders, efectos visuales e integración de arte técnico en motores como Unity y Unreal. Combinando arte y programación, busco elevar la experiencia visual de los juegos.",
+        sobre_mim_texto: "Soy un Tech Artist con {anos} años de experiencia en desarrollo de videojuegos, con enfoque en la creación de shaders, efectos visuales e integración de arte técnico en motores como Unity y Unreal. Combinando arte y programación, busco elevar la experiencia visual de los juegos.",
 
         // Contato
         contato_email: "Correo",

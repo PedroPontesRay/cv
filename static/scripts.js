@@ -153,13 +153,27 @@ async function animateLanguageIcon(lang) {
     }, 100);
 }
 
+// Valores calculados que entram nos textos traduzidos, ex.: "{anos} anos de experiência"
+const CAREER_START_YEAR = 2022;
+const textValues = {
+    anos: new Date().getFullYear() - CAREER_START_YEAR
+};
+
+// Texto traduzido de uma chave, com os {marcadores} preenchidos
+function translate(lang, key) {
+    const text = translations[lang] && translations[lang][key];
+    if (!text) return text;
+    return text.replace(/\{(\w+)\}/g, (m, name) => (name in textValues ? textValues[name] : m));
+}
+
 function changeLanguage(lang) {
     if (!translations[lang]) lang = "pt";
     const elements = document.querySelectorAll("[data-lang]");
     elements.forEach(element => {
         const key = element.getAttribute("data-lang");
-        if (translations[lang][key]) {
-            element.textContent = translations[lang][key];
+        const text = translate(lang, key);
+        if (text) {
+            element.textContent = text;
         }
     });
     // Atualiza o atributo lang do HTML
@@ -179,7 +193,7 @@ let languageAnimToken = 0;
 async function animateTextChange(lang) {
     const token = ++languageAnimToken;
     const changing = [...document.querySelectorAll('[data-lang]')].filter(el => {
-        const text = translations[lang] && translations[lang][el.getAttribute('data-lang')];
+        const text = translate(lang, el.getAttribute('data-lang'));
         return text && text !== el.textContent;
     });
 
