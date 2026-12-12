@@ -86,7 +86,7 @@ const translations = {
         botao_github: "GitHub",
         botao_artstation: "ArtStation",
         botao_behance: "Behance",
-        rodape_direitos: "© 2025 Pedro Henrique. Todos os direitos reservados.",
+        rodape_direitos: "© 2025 Pedro Pontes. Todos os direitos reservados.",
         
         // Título da página
         titulo_pagina: "Pedro Pontes - Game Developer Tech Artist"
@@ -174,7 +174,7 @@ const translations = {
         botao_github: "GitHub",
         botao_artstation: "ArtStation",
         botao_behance: "Behance",
-        rodape_direitos: "© 2025 Pedro Henrique. All rights reserved.",
+        rodape_direitos: "© 2025 Pedro Pontes. All rights reserved.",
 
         // Título da página
         titulo_pagina: "Pedro Pontes - Game Developer Tech Artist"
@@ -262,7 +262,7 @@ const translations = {
         botao_github: "GitHub",
         botao_artstation: "ArtStation",
         botao_behance: "Behance",
-        rodape_direitos: "© 2025 Pedro Henrique. Todos los derechos reservados.",
+        rodape_direitos: "© 2025 Pedro Pontes. Todos los derechos reservados.",
 
         // Título da página
         titulo_pagina: "Pedro Pontes - Game Developer Tech Artist"
