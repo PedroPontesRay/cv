@@ -739,25 +739,14 @@ span,
 
 /* ---------- Cards de projeto: grade de 2 colunas ---------- */
 .projects {
-    --card-bg: rgba(19, 32, 58, 0.92);
-    --card-border: rgba(150, 185, 225, 0.35);
-    --card-border-hover: rgba(169, 207, 229, 0.8);
-    --card-text: #f2f6fb;
+    --card-text: var(--project-unselected-description-card-color);
+    --card-text-hover: var(--project-selected-description-card-color);
     --card-overlay-bg: rgba(3, 11, 26, 0.92);
     --card-overlay-border: #9cc9e8;
     --card-overlay-title: #d6ebff;
     --card-overlay-sub: #8fa6c2;
-    --card-tag-border: rgba(150, 185, 225, 0.45);
-    --card-tag-text: #c5d4e8;
-}
-
-[data-theme="light"] .projects {
-    --card-bg: #ffffff;
-    --card-border: rgba(2, 27, 51, 0.18);
-    --card-border-hover: rgba(18, 87, 123, 0.6);
-    --card-text: #021b33;
-    --card-tag-border: rgba(18, 87, 123, 0.4);
-    --card-tag-text: #12577b;
+    --card-tag-text: var(--project-unselected-title-card-color);
+    --card-tag-text-hover: var(--project-selected-title-card-color);
 }
 
 .projects-grid {
@@ -767,27 +756,49 @@ span,
     margin-top: 40px;
 }
 
+/* Fundo com os assets do Figma (versões que esticam: preserveAspectRatio="none").
+   O SVG tem uma margem de sombra em volta do card, compensada no padding. */
 .project-card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 14px;
-    padding: 18px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-    transition: translate 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+    background-image: var(--project-unselected-card-background-mobile);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    padding: 32px calc(4.2% + 16px) 40px;
+    transition: translate 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fundo selecionado: aparece com fade no hover */
+.project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--project-selected-card-background-mobile);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.project-card:hover::before {
+    opacity: 1;
+}
+
+.project-card > * {
+    position: relative;
+    z-index: 1;
 }
 
 /* a animação de entrada (.animate-on-scroll) também define transition */
 .project-card.animate-on-scroll {
     transition: opacity 0.9s ease-out, transform 1s cubic-bezier(0.16, 1, 0.3, 1), filter 0.9s ease-out,
-        translate 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+        translate 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-card:hover {
     translate: 0 -6px;
-    border-color: var(--card-border-hover);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
 }
 
 .project-image {
@@ -865,6 +876,11 @@ span,
     line-height: 1.55;
     text-align: left;
     color: var(--card-text);
+    transition: color 0.4s ease;
+}
+
+.project-card:hover .project-content p {
+    color: var(--card-text-hover);
 }
 
 .project-tags {
@@ -878,11 +894,16 @@ span,
 
 .project-tags li {
     padding: 3px 11px;
-    border: 1px solid var(--card-tag-border);
+    border: 1px solid currentColor;
     border-radius: 999px;
     font-family: var(--font-inconsolata);
     font-size: 14px;
     color: var(--card-tag-text);
+    transition: color 0.4s ease, border-color 0.4s ease;
+}
+
+.project-card:hover .project-tags li {
+    color: var(--card-tag-text-hover);
 }
 
 .project-content .link-button {
@@ -901,7 +922,7 @@ span,
     }
 
     .project-card {
-        padding: 14px;
+        padding: 26px calc(4.2% + 12px) 34px;
     }
 
     .project-overlay {
